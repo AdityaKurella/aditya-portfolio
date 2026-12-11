@@ -1,8 +1,8 @@
-"use client";
+import type { ReactNode } from "react";
 
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Bot, Braces, Check,
-  CircleDot, Database, GitBranch, Github, Layers3, Linkedin, Mail,
+  ArrowDownRight, ArrowUpRight, Bot, Braces, Check,
+  CircleDot, Database, Github, Layers3, Linkedin, Mail,
   MessageSquareText, ShieldCheck, Workflow, Zap
 } from "lucide-react";
 
@@ -64,7 +64,7 @@ const process = [
   { number: "04", title: "Hand it over", text: "Document the setup, limits, alerts and the steps needed to operate it." }
 ];
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function SectionLabel({ children }: { children: ReactNode }) {
   return <p className="section-label"><span />{children}</p>;
 }
 
