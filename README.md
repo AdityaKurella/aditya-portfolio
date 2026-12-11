@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aditya Kurella — AI Automation Portfolio
 
-## Getting Started
+A portfolio website focused on AI automation, workflow engineering and backend systems.
 
-First, run the development server:
+## Focus
+- n8n workflow orchestration and API integrations
+- WhatsApp automation and conversational workflows
+- PostgreSQL-backed state, queues and operational data
+- AI-assisted classification and drafting with human review
+- Reliability practices: validation, idempotency, audit trails and safe dry-runs
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Featured repositories
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Project | What it demonstrates | Repository |
+|---|---|---|
+| AI Lead Intelligence & Acquisition Suite | n8n workflow architecture, PostgreSQL state machine, explainable lead scoring, human approval and dry-run delivery | [Source](https://github.com/AdityaKurella/ai-lead-intelligence-suite.) |
+| Bakery WhatsApp Ordering System | WhatsApp ordering workflow, PostgreSQL-backed order state, webhook verification and local validation | [Source](https://github.com/AdityaKurella/bakery-whatsapp-ordering-system) |
+| Lead Management System | Modular lead capture, qualification, approval, follow-up and reply-status workflows | [Source](https://github.com/AdityaKurella/lead-management-system) |
+| WhatsApp AI Agent | WhatsApp assistant workflow using n8n | [Source](https://github.com/AdityaKurella/whatsapp-ai-agent) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Important project boundaries
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The portfolio describes repository-level implementation and validation evidence. It does not claim that every workflow is deployed for live customers.
+- The AI Lead Intelligence Suite documents mock AI inference, synthetic enrichment signals and dry-run outbound email.
+- The Bakery WhatsApp Ordering System documents static validation and local tests; production deployment is not claimed.
+- The Lead Management System requires the user’s own credentials, configuration and end-to-end testing before live use.
+- The WhatsApp AI Agent’s live deployment status is not established by this portfolio.
 
-## Learn More
+## Run locally
 
-To learn more about Next.js, take a look at the following resources:
+Requirements: Node.js and npm.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    npm install
+    npm run dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open http://localhost:3000.
 
-## Deploy on Vercel
+## Build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+    npm run lint
+    npm run build
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+This is a Next.js application and can be deployed to Vercel or another compatible Next.js hosting platform. Configure the deployment from this repository’s main branch.
+
+## Contact
+- GitHub: https://github.com/AdityaKurella
+- LinkedIn: https://www.linkedin.com/in/aditya-kurella/
+- Email: shivaaditya227@gmail.com
+
+© Aditya Kurella
