@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Workflow, Database, Bot, ShieldCheck, Terminal, ExternalLink } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Workflow, Database, Bot, ShieldCheck, ExternalLink } from "lucide-react";
 
 const projects = [
   {
