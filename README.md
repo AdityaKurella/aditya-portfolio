@@ -1,50 +1,61 @@
-# Aditya Kurella — AI Automation Portfolio
+# Aditya Kurella — AI Automation Developer
 
-A portfolio website focused on AI automation, workflow engineering and backend systems.
+A light, editorial-style portfolio for AI automation, workflow engineering and backend systems.
 
-## Focus
-- n8n workflow orchestration and API integrations
-- WhatsApp automation and conversational workflows
-- PostgreSQL-backed state, queues and operational data
-- AI-assisted classification and drafting with human review
-- Reliability practices: validation, idempotency, audit trails and safe dry-runs
+## Visual direction
 
-## Featured repositories
+- Warm paper canvas, cobalt blue and citrus-lime accents.
+- Workflow-inspired hero illustration and project-specific visual panels.
+- Responsive layout for desktop and mobile.
+- Accessibility-minded reduced-motion handling and readable contrast.
 
-| Project | What it demonstrates | Repository |
-|---|---|---|
-| AI Lead Intelligence & Acquisition Suite | n8n workflow architecture, PostgreSQL state machine, explainable lead scoring, human approval and dry-run delivery | [Source](https://github.com/AdityaKurella/ai-lead-intelligence-suite.) |
-| Bakery WhatsApp Ordering System | WhatsApp ordering workflow, PostgreSQL-backed order state, webhook verification and local validation | [Source](https://github.com/AdityaKurella/bakery-whatsapp-ordering-system) |
-| Lead Management System | Modular lead capture, qualification, approval, follow-up and reply-status workflows | [Source](https://github.com/AdityaKurella/lead-management-system) |
-| WhatsApp AI Agent | WhatsApp assistant workflow using n8n | [Source](https://github.com/AdityaKurella/whatsapp-ai-agent) |
+## Featured work
 
-## Important project boundaries
+### AI Lead Intelligence & Acquisition Suite
+An n8n and PostgreSQL workflow suite for lead intake, account enrichment, explainable scoring, approval-gated drafting, delivery and lifecycle recovery.
 
-The portfolio describes repository-level implementation and validation evidence. It does not claim that every workflow is deployed for live customers.
-- The AI Lead Intelligence Suite documents mock AI inference, synthetic enrichment signals and dry-run outbound email.
-- The Bakery WhatsApp Ordering System documents static validation and local tests; production deployment is not claimed.
-- The Lead Management System requires the user’s own credentials, configuration and end-to-end testing before live use.
-- The WhatsApp AI Agent’s live deployment status is not established by this portfolio.
+Repository: https://github.com/AdityaKurella/ai-lead-intelligence-suite.
+
+**Status boundaries:** The README documents deterministic mock AI inference, synthetic enrichment signals and dry-run outbound email. Do not describe it as a live production deployment.
+
+### Bakery WhatsApp Ordering System
+A WhatsApp ordering workflow with n8n, PostgreSQL, transactional order state, webhook verification and operational recovery.
+
+Repository: https://github.com/AdityaKurella/bakery-whatsapp-ordering-system
+
+**Status boundaries:** The repository documents static validation and local test evidence, including 179 JavaScript assertions. It does not establish a live customer deployment.
+
+### Lead Management System
+Four modular n8n workflow exports for lead capture, qualification, approval-gated sending, follow-ups and reply/status management.
+
+Repository: https://github.com/AdityaKurella/lead-management-system
+
+**Status boundaries:** Credentials, Google Sheet configuration and isolated end-to-end testing are required before live use.
 
 ## Run locally
 
 Requirements: Node.js and npm.
 
-    npm install
-    npm run dev
+```bash
+npm install
+npm run dev
+```
 
 Open http://localhost:3000.
 
-## Build
+## Production build
 
-    npm run lint
-    npm run build
+```bash
+npm run lint
+npm run build
+```
 
-## Deploy
+## Deployment
 
-This is a Next.js application and can be deployed to Vercel or another compatible Next.js hosting platform. Configure the deployment from this repository’s main branch.
+The project is a Next.js application and can be deployed to Vercel or another compatible host. The `light-ai-automation-v2` branch contains the new light visual version; the `main` branch retains the earlier version.
 
 ## Contact
+
 - GitHub: https://github.com/AdityaKurella
 - LinkedIn: https://www.linkedin.com/in/aditya-kurella/
 - Email: shivaaditya227@gmail.com
