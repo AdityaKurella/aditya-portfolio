@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   AlertTriangle,
   ArrowRight,
@@ -228,6 +229,22 @@ export default function FeaturedProjects() {
 
                 {suiteTab === "topology" ? (
                   <div className="blueprint-grid p-5 sm:p-6">
+                    {/* Custom Illustration */}
+                    <figure className="mb-5 overflow-hidden rounded-lg border border-rule-strong bg-ivory">
+                      <div className="relative aspect-video w-full">
+                        <Image
+                          src="/images/lead-intelligence-visual.jpg"
+                          alt="Editorial technical schematic of webhook intake, PostgreSQL storage, six-dimension scoring prism, and SHA-256 human approval gate"
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 640px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="border-t border-rule bg-paper px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+                        FIG 01 · Intake → PostgreSQL State → 6-Dim Scoring → SHA-256 Approval Gate
+                      </figcaption>
+                    </figure>
+
                     {/* Visual Stage Flow */}
                     <div className="grid gap-3 sm:grid-cols-3">
                       <div className="rounded-lg border border-cobalt/30 bg-paper p-3.5">
@@ -388,6 +405,22 @@ export default function FeaturedProjects() {
                 </div>
 
                 <div className="p-5 sm:p-6">
+                  {/* Custom Illustration */}
+                  <figure className="mb-4 overflow-hidden rounded-lg border border-rule-strong bg-ivory">
+                    <div className="relative aspect-video w-full">
+                      <Image
+                        src="/images/bakery-whatsapp-visual.jpg"
+                        alt="Editorial schematic showing signed WhatsApp message packets entering a transactional bakery order ledger and notification outbox"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 640px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="border-t border-rule bg-paper px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+                      FIG 02 · Signed Webhook Intake → Transactional Order Ledger → Notification Outbox
+                    </figcaption>
+                  </figure>
+
                   {/* Visual Architecture Flow */}
                   <div className="rounded-lg border border-rule-strong bg-paper p-4 sm:p-5">
                     <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
@@ -677,6 +710,22 @@ export default function FeaturedProjects() {
 
             {/* Bottom Architectural 4-Module Strip */}
             <div className="mt-8 rounded-xl border border-rule-strong bg-ivory p-5 sm:p-6">
+              {/* Custom Illustration */}
+              <figure className="mb-5 overflow-hidden rounded-lg border border-rule-strong bg-paper">
+                <div className="relative aspect-[16/7] w-full">
+                  <Image
+                    src="/images/lead-management-visual.jpg"
+                    alt="Modular four-stage lead management diagram connecting Google Sheets, Gemini qualification, human approval toggle, and Gmail reply loop"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 1100px"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="border-t border-rule bg-linen/50 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+                  FIG 03 · Sheets Ledger → Gemini Qualification → Human Approval Gate → Gmail Dispatch &amp; Reply Loop
+                </figcaption>
+              </figure>
+
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {lmsWorkflows.map((wf, idx) => (
                   <div

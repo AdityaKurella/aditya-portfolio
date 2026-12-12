@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowRight, FileCheck2 } from "lucide-react";
 import { processSteps } from "@/data/portfolio";
 
@@ -93,6 +94,16 @@ export default function ProcessSection() {
                 <span className="font-mono text-[11px] text-ink-subtle">
                   {active.step} / 06
                 </span>
+              </div>
+
+              <div className="relative aspect-video w-full border-b border-rule bg-ivory">
+                <Image
+                  src="/images/automation-craft-visual.jpg"
+                  alt="Architectural workflow engineering blueprint with branching state-machine nodes and retry fallback loops"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  className="object-cover"
+                />
               </div>
 
               <div className="p-6 sm:p-7">
