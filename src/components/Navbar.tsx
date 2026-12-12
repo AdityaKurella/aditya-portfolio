@@ -1,164 +1,127 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Sun, Moon, Menu, X, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { identity } from "@/data/portfolio";
+
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "Projects", href: "#projects" },
+  { label: "Expertise", href: "#expertise" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const fiverrUrl = "https://www.fiverr.com/shivaaditya227?public_mode=true";
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const theme = localStorage.getItem("theme");
-    if (theme === "dark" || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-      setIsDark(true);
-      document.documentElement.classList.add("dark");
-    } else {
-      setIsDark(false);
-      document.documentElement.classList.remove("dark");
-    }
-
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggleDarkMode = () => {
-    if (isDark) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDark(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDark(true);
-    }
-  };
-
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Projects", href: "#projects" },
-    { name: "Services", href: "#services" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+    <header
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         scrolled
-          ? "bg-[#faf8f5]/90 dark:bg-[#090807]/90 backdrop-blur-md border-b border-[#e8e4dc] dark:border-[#23201c] py-4"
-          : "bg-transparent py-6"
+          ? "border-b border-rule bg-ivory/95 backdrop-blur-sm"
+          : "border-b border-transparent bg-ivory/90"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#home" className="flex items-center gap-2.5 group">
-          <span className="font-serif font-bold text-xl px-2.5 py-0.5 rounded border border-gold/40 text-gold bg-gold/5 group-hover:bg-gold/10 transition-colors">
-            AK
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+        <a
+          href="#home"
+          className="group flex items-center gap-3 focus-visible:outline-2"
+          aria-label="Aditya Kurella — Back to top"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-ink bg-paper font-mono text-xs font-semibold tracking-tight text-ink transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-paper">
+            {identity.initials}
           </span>
-          <span className="font-sans font-bold text-xs tracking-[0.25em] text-[#111111] dark:text-[#faf8f5] group-hover:text-gold transition-colors">
-            ADITYA KURELLA
+          <span className="flex flex-col leading-none">
+            <span className="text-sm font-semibold tracking-tight text-ink">
+              {identity.name}
+            </span>
+            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle">
+              AI Automation
+            </span>
           </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
+        <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
+          {navItems.map((item) => (
             <a
-              key={link.name}
-              href={link.href}
-              className="relative text-xs tracking-widest font-semibold uppercase text-[#555555] dark:text-[#b0a89f] hover:text-[#111111] dark:hover:text-white transition-colors py-1 group"
+              key={item.href}
+              href={item.href}
+              className="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted transition-colors hover:text-cobalt"
             >
-              {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gold group-hover:w-full transition-all duration-300"></span>
+              {item.label}
             </a>
           ))}
-        </div>
+        </nav>
 
-        {/* Action Panel (Dark Mode Toggle + Fiverr CTA) */}
-        <div className="hidden md:flex items-center gap-5">
-          {/* Dark Mode Toggle */}
-          <button
-            onClick={toggleDarkMode}
-            className="p-2.5 rounded-full border border-[#e8e4dc] dark:border-[#23201c] text-[#555555] dark:text-[#b0a89f] hover:text-[#111111] dark:hover:text-white hover:bg-[#f3ede2] dark:hover:bg-[#13110f] transition-all duration-300"
-            aria-label="Toggle dark mode"
-          >
-            {isDark ? <Sun className="w-4 h-4 text-gold" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          {/* Fiverr CTA Button */}
+        <div className="hidden items-center gap-3 md:flex">
           <a
-            href={fiverrUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#111111] dark:bg-gold hover:bg-gold dark:hover:bg-[#faf8f5] text-white dark:text-[#111111] hover:text-white dark:hover:text-[#111111] text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 group"
+            href={`mailto:${identity.email}`}
+            className="inline-flex items-center gap-1.5 rounded-md border border-ink bg-ink px-4 py-2 text-xs font-semibold tracking-wide text-paper transition-colors hover:border-cobalt hover:bg-cobalt"
           >
-            Hire Me on Fiverr
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
+            Email Me
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Mobile Controls (Menu Toggle + Dark Mode) */}
-        <div className="flex md:hidden items-center gap-3">
-          <button
-            onClick={toggleDarkMode}
-            className="p-2 rounded-full border border-[#e8e4dc] dark:border-[#23201c] text-[#555555] dark:text-[#b0a89f]"
-            aria-label="Toggle dark mode"
-          >
-            {isDark ? <Sun className="w-4 h-4 text-gold" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-full border border-[#e8e4dc] dark:border-[#23201c] text-[#111111] dark:text-white"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-rule-strong bg-paper text-ink transition-colors hover:border-cobalt hover:text-cobalt md:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer Overlay */}
-      {isOpen && (
-        <div className="md:hidden fixed inset-0 top-[73px] bg-[#faf8f5] dark:bg-[#090807] z-40 flex flex-col px-8 py-12 border-t border-[#e8e4dc] dark:border-[#23201c] animate-fade-in">
-          <div className="flex flex-col gap-6">
-            {navLinks.map((link) => (
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="border-t border-rule bg-ivory px-5 pb-6 pt-4 md:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-rule">
+            {navItems.map((item) => (
               <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-lg font-serif font-medium text-[#111111] dark:text-[#faf8f5] hover:text-gold transition-colors border-b border-[#e8e4dc]/40 dark:border-[#23201c]/40 pb-3"
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:text-cobalt"
               >
-                {link.name}
+                {item.label}
               </a>
             ))}
-          </div>
-
-          <div className="mt-auto">
+          </nav>
+          <div className="mt-5 flex flex-col gap-2.5">
             <a
-              href={fiverrUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center gap-3 w-full py-4 bg-[#111111] dark:bg-gold text-white dark:text-[#111111] font-bold uppercase tracking-widest text-xs rounded-full transition-all duration-300"
+              href={`mailto:${identity.email}`}
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-cobalt px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-paper"
             >
-              Hire Me on Fiverr
-              <ArrowRight className="w-4 h-4" />
+              Email Aditya
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

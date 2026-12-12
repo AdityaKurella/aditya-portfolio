@@ -1,52 +1,57 @@
-# Aditya Kurella — AI Automation Portfolio
+# Aditya Kurella — AI Automation Developer Portfolio
 
-A portfolio website focused on AI automation, workflow engineering and backend systems.
+A light-theme, Swiss-editorial portfolio website built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion. It presents Aditya Kurella's work in AI-powered workflow automation, n8n orchestration, WhatsApp Cloud API systems, and PostgreSQL-backed backend integrations.
 
-## Focus
-- n8n workflow orchestration and API integrations
-- WhatsApp automation and conversational workflows
-- PostgreSQL-backed state, queues and operational data
-- AI-assisted classification and drafting with human review
-- Reliability practices: validation, idempotency, audit trails and safe dry-runs
+## Featured Projects & Boundaries
 
-## Featured repositories
+1. **AI Lead Intelligence & Acquisition Suite** — [Source Repository](https://github.com/AdityaKurella/ai-lead-intelligence-suite.)
+   - 11 native n8n 2.22.6 workflows, 15-table PostgreSQL 16 state machine, 9 PL/pgSQL procedures, explainable 6-dimension scoring, SHA-256 human approval tokens, and 5 documented test suites.
+   - *Boundary*: Prototype with deterministic mock AI adapters, synthetic enrichment signals, and `DRY_RUN_MODE=true` email delivery; not a live production deployment.
 
-| Project | What it demonstrates | Repository |
-|---|---|---|
-| AI Lead Intelligence & Acquisition Suite | n8n workflow architecture, PostgreSQL state machine, explainable lead scoring, human approval and dry-run delivery | [Source](https://github.com/AdityaKurella/ai-lead-intelligence-suite.) |
-| Bakery WhatsApp Ordering System | WhatsApp ordering workflow, PostgreSQL-backed order state, webhook verification and local validation | [Source](https://github.com/AdityaKurella/bakery-whatsapp-ordering-system) |
-| Lead Management System | Modular lead capture, qualification, approval, follow-up and reply-status workflows | [Source](https://github.com/AdityaKurella/lead-management-system) |
-| WhatsApp AI Agent | WhatsApp assistant workflow using n8n | [Source](https://github.com/AdityaKurella/whatsapp-ai-agent) |
+2. **Bakery WhatsApp Ordering System** — [Source Repository](https://github.com/AdityaKurella/bakery-whatsapp-ordering-system)
+   - 6 modular n8n 2.22.6 workflows (`A`–`F`), raw-body HMAC-SHA256 webhook verification, transactional cart/order state in PostgreSQL, notification outbox with retry handling, and 179 JavaScript unit assertions.
+   - *Boundary*: Repository documents static validation (`tools/validate.py`), local unit tests, and a SQL smoke test with demo data; live production customer deployment is not claimed.
 
-## Important project boundaries
+3. **Lead Management System** — [Source Repository](https://github.com/AdityaKurella/lead-management-system)
+   - 4 modular n8n workflows (`01`–`04`) integrating Google Sheets, Gmail, and Gemini API for lead qualification, human-approved sending, scheduled follow-ups, and reply detection.
+   - *Boundary*: Exported workflow JSON files require the user's own credentials, sheet/URL configuration, and isolated end-to-end testing before live use.
 
-The portfolio describes repository-level implementation and validation evidence. It does not claim that every workflow is deployed for live customers.
-- The AI Lead Intelligence Suite documents mock AI inference, synthetic enrichment signals and dry-run outbound email.
-- The Bakery WhatsApp Ordering System documents static validation and local tests; production deployment is not claimed.
-- The Lead Management System requires the user’s own credentials, configuration and end-to-end testing before live use.
-- The WhatsApp AI Agent’s live deployment status is not established by this portfolio.
+## Tech Stack
 
-## Run locally
+- **Framework**: Next.js 16 (App Router) + React 19
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS v4 (custom light-theme palette: warm ivory, electric cobalt, terracotta coral, sage)
+- **Motion & Icons**: Framer Motion + Lucide React
 
-Requirements: Node.js and npm.
+## Local Development
 
-    npm install
-    npm run dev
+Requirements: Node.js 20+ and npm.
 
-Open http://localhost:3000.
+```bash
+npm ci
+npm run dev
+```
 
-## Build
+Open [http://localhost:3000](http://localhost:3000).
 
-    npm run lint
-    npm run build
+## Verification & Production Build
 
-## Deploy
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+npm run start
+```
 
-This is a Next.js application and can be deployed to Vercel or another compatible Next.js hosting platform. Configure the deployment from this repository’s main branch.
+## Vercel Deployment
+
+1. Push the target branch (or merge into `main`) on GitHub (`AdityaKurella/aditya-portfolio`).
+2. Import the repository in [Vercel](https://vercel.com/) — Vercel auto-detects Next.js (`npm run build`).
+3. No custom environment variables are required for this static/SSR portfolio.
+4. Trigger deployment and verify the live URL.
 
 ## Contact
-- GitHub: https://github.com/AdityaKurella
-- LinkedIn: https://www.linkedin.com/in/aditya-kurella/
-- Email: shivaaditya227@gmail.com
 
-© Aditya Kurella
+- **GitHub**: [https://github.com/AdityaKurella](https://github.com/AdityaKurella)
+- **LinkedIn**: [https://www.linkedin.com/in/aditya-kurella/](https://www.linkedin.com/in/aditya-kurella/)
+- **Email**: [shivaaditya227@gmail.com](mailto:shivaaditya227@gmail.com)
