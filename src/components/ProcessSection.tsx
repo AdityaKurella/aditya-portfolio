@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, FileCheck2 } from "lucide-react";
 import { processSteps } from "@/data/portfolio";
 
 export default function ProcessSection() {
@@ -13,7 +12,7 @@ export default function ProcessSection() {
   return (
     <section
       aria-labelledby="process-heading"
-      className="border-b border-rule bg-linen/65 py-20 sm:py-28"
+      className="border-b border-rule bg-linen py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-rule-strong pb-10 md:flex-row md:items-end">
@@ -25,7 +24,7 @@ export default function ProcessSection() {
               id="process-heading"
               className="mt-3 max-w-2xl text-3xl font-bold tracking-[-0.03em] text-ink sm:text-5xl"
             >
-              How I take a messy process from{" "}
+              How I take a manual process from{" "}
               <span className="font-serif font-normal italic text-cobalt">
                 bottleneck
               </span>{" "}
@@ -33,14 +32,12 @@ export default function ProcessSection() {
             </h2>
           </div>
           <p className="max-w-sm text-xs leading-6 text-ink-muted sm:text-sm">
-            Select any phase below to inspect what happens at that stage and
-            what concrete artifact gets produced.
+            Select any phase below to inspect the engineering focus and concrete
+            deliverable produced at that stage.
           </p>
         </div>
 
-        {/* Interactive Process Rail + Detail Panel */}
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left 6-step list */}
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
             {processSteps.map((item) => {
               const isSelected = item.step === active.step;
@@ -50,10 +47,10 @@ export default function ProcessSection() {
                   type="button"
                   onClick={() => setSelectedStep(item.step)}
                   aria-pressed={isSelected}
-                  className={`group flex flex-col justify-between rounded-xl border p-5 text-left transition-all ${
+                  className={`flex flex-col justify-between rounded-xs border p-5 text-left transition-colors ${
                     isSelected
-                      ? "border-cobalt bg-paper shadow-[0_12px_30px_-20px_rgba(30,64,255,0.45)]"
-                      : "border-rule-strong bg-ivory/80 hover:border-ink/40 hover:bg-paper"
+                      ? "border-cobalt bg-paper"
+                      : "border-rule-strong bg-ivory hover:border-ink/50 hover:bg-paper"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -64,14 +61,14 @@ export default function ProcessSection() {
                     >
                       PHASE {item.step}
                     </span>
-                    <ArrowRight
-                      className={`h-3.5 w-3.5 transition-transform ${
-                        isSelected
-                          ? "translate-x-0.5 text-cobalt"
-                          : "text-ink-subtle group-hover:translate-x-0.5"
+                    <span
+                      className={`font-mono text-xs ${
+                        isSelected ? "text-cobalt" : "text-ink-subtle"
                       }`}
                       aria-hidden="true"
-                    />
+                    >
+                      →
+                    </span>
                   </div>
                   <h3 className="mt-3 text-base font-bold leading-snug text-ink">
                     {item.title}
@@ -84,9 +81,8 @@ export default function ProcessSection() {
             })}
           </div>
 
-          {/* Right Sticky Stage Dossier */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-rule-strong bg-paper">
+            <div className="overflow-hidden rounded-xs border border-rule-strong bg-paper">
               <div className="flex items-center justify-between border-b border-rule bg-ivory px-6 py-4">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cobalt">
                   Phase {active.step} Specification
@@ -114,17 +110,15 @@ export default function ProcessSection() {
                   {active.description}
                 </p>
 
-                <div className="mt-6 rounded-lg border border-sage/30 bg-sage-soft/60 p-4">
-                  <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-sage">
-                    <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <div className="mt-6 rounded-xs border border-sage/30 bg-sage-soft p-4">
+                  <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-sage">
                     Deliverable Artifact
-                  </div>
+                  </span>
                   <p className="mt-1 text-sm font-semibold text-ink">
                     {active.artifact}
                   </p>
                 </div>
 
-                {/* Progress dots */}
                 <div className="mt-6 flex items-center gap-2 border-t border-rule pt-4">
                   {processSteps.map((s) => (
                     <button
@@ -132,7 +126,7 @@ export default function ProcessSection() {
                       type="button"
                       onClick={() => setSelectedStep(s.step)}
                       aria-label={`Select phase ${s.step}: ${s.title}`}
-                      className={`h-2 flex-1 rounded-full transition-colors ${
+                      className={`h-1.5 flex-1 transition-colors ${
                         s.step === active.step
                           ? "bg-cobalt"
                           : "bg-rule hover:bg-rule-strong"

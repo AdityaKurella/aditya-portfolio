@@ -52,8 +52,8 @@ export const heroPipelineStages: PipelineStage[] = [
     accent: "cobalt",
     guarantee: "Explainable output with rule boundaries",
     mechanism:
-      "Combine deterministic validation with LLM classification, 6-dimension scoring, or context-aware response drafting.",
-    exampleArtifact: "6-Dimension Rubric (0–100) · Gemini / Groq",
+      "Combine deterministic validation with LLM classification, six-dimension scoring, or context-aware response drafting.",
+    exampleArtifact: "6-Dimension Rubric (0-100) · Gemini / Groq",
   },
   {
     id: "review",
@@ -168,7 +168,7 @@ export const expertiseGroups: ExpertiseGroup[] = [
   {
     number: "02",
     title: "AI Integration",
-    tagline: "LLMs constrained inside structured boundaries—never unchecked black boxes.",
+    tagline: "LLMs constrained inside structured boundaries with explicit verification.",
     accent: "coral",
     items: [
       { name: "Gemini API", detail: "Structured qualification, intent extraction, and personalized drafting" },
@@ -181,7 +181,7 @@ export const expertiseGroups: ExpertiseGroup[] = [
   {
     number: "03",
     title: "Backend & Data",
-    tagline: "PostgreSQL as the single source of truth for state, pricing, and queues.",
+    tagline: "PostgreSQL serving as the single source of truth for state, pricing, and queues.",
     accent: "sage",
     items: [
       { name: "PostgreSQL", detail: "Normalized relational schemas, constraints, and pgcrypto hashing" },
@@ -212,7 +212,7 @@ export const processSteps = [
     step: "01",
     title: "Understand the operational problem",
     description:
-      "Start from the real bottleneck—dropped leads, manual order transcription, or uncoordinated follow-ups—and define exact business invariants before picking nodes.",
+      "Start from the concrete operational bottleneck, such as dropped leads, manual order transcription, or uncoordinated follow-ups, and define business invariants before picking nodes.",
     artifact: "Operational Constraints & Invariants",
   },
   {
@@ -226,7 +226,7 @@ export const processSteps = [
     step: "03",
     title: "Design the automation architecture",
     description:
-      "Separate intake, state persistence, AI judgment, and outbound dispatch so a third-party outage never corrupts core records or creates duplicate actions.",
+      "Separate intake, state persistence, AI judgment, and outbound dispatch so a third-party outage preserves core records and prevents duplicate actions.",
     artifact: "Modular Workflow & Schema Blueprint",
   },
   {
@@ -247,7 +247,7 @@ export const processSteps = [
     step: "06",
     title: "Document and hand over the system",
     description:
-      "Deliver clear environment templates, credential setup guides, recovery runbooks, and explicit limitation notes so teams know what is live vs. simulated.",
+      "Deliver clear environment templates, credential setup guides, recovery runbooks, and explicit limitation notes so teams know what is live versus simulated.",
     artifact: "Architecture Docs & Recovery Runbook",
   },
 ];

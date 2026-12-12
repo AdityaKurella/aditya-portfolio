@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aditya Kurella — AI Automation Developer",
+  title: "Aditya Kurella | AI Automation Developer",
   description:
     "Personal portfolio of Aditya Kurella, an AI Automation Developer building n8n workflow architectures, PostgreSQL-backed automation systems, WhatsApp workflows, and human-in-the-loop AI pipelines.",
   keywords: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Aditya Kurella", url: "https://github.com/AdityaKurella" }],
   creator: "Aditya Kurella",
   openGraph: {
-    title: "Aditya Kurella — AI Automation Developer",
+    title: "Aditya Kurella | AI Automation Developer",
     description:
       "AI-powered automation systems, n8n workflow orchestration, PostgreSQL state machines, and reliable backend integrations.",
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aditya Kurella — AI Automation Developer",
+    title: "Aditya Kurella | AI Automation Developer",
     description:
       "AI-powered automation systems, n8n workflow orchestration, and PostgreSQL-backed integrations.",
   },

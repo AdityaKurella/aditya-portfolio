@@ -1,25 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #FAF7F2;
-  --color-linen: #F2ECE1;
-  --color-paper: #FFFFFF;
-  --color-ink: #161616;
-  --color-ink-muted: #43403C;
-  --color-ink-subtle: #6E6860;
-  --color-rule: #E2DAD0;
-  --color-rule-strong: #C9BFAE;
+  --color-ivory: #FAF6EE;
+  --color-linen: #EFE8DA;
+  --color-paper: #F7F2E8;
+  --color-ink: #171614;
+  --color-ink-muted: #45413C;
+  --color-ink-subtle: #6E675E;
+  --color-rule: #DDD4C6;
+  --color-rule-strong: #C2B6A4;
 
-  --color-cobalt: #1E40FF;
-  --color-cobalt-dark: #1530C9;
-  --color-cobalt-soft: #EEF2FF;
+  --color-cobalt: #1B3CE0;
+  --color-cobalt-dark: #132CB0;
+  --color-cobalt-soft: #E9EDFA;
 
-  --color-coral: #D94F2B;
-  --color-coral-soft: #FDF1EC;
+  --color-coral: #C94826;
+  --color-coral-soft: #F9EAE4;
 
-  --color-sage: #246A49;
-  --color-sage-soft: #ECF6F0;
-  --color-lime-soft: #E5F0B5;
+  --color-sage: #226345;
+  --color-sage-soft: #E5F1EA;
 
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
@@ -42,25 +41,13 @@
 
   ::selection {
     background-color: var(--color-cobalt);
-    color: #ffffff;
+    color: #FAF6EE;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-cobalt);
     outline-offset: 2px;
   }
-}
-
-.blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(201, 191, 174, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 191, 174, 0.22) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.editorial-dots {
-  background-image: radial-gradient(rgba(22, 22, 22, 0.14) 1px, transparent 1px);
-  background-size: 18px 18px;
 }
 
 @media (prefers-reduced-motion: reduce) {

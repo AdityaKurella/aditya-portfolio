@@ -1,33 +1,25 @@
 "use client";
 
-import { Bot, Database, PlugZap, Workflow } from "lucide-react";
 import { expertiseGroups, type ExpertiseGroup } from "@/data/portfolio";
-
-const groupIcons = {
-  "01": Workflow,
-  "02": Bot,
-  "03": Database,
-  "04": PlugZap,
-} as const;
 
 const accentColors: Record<
   ExpertiseGroup["accent"],
-  { label: string; borderTop: string; dot: string }
+  { label: string; dot: string; badge: string }
 > = {
   cobalt: {
     label: "text-cobalt",
-    borderTop: "border-t-cobalt",
     dot: "bg-cobalt",
+    badge: "border-cobalt/30 bg-cobalt-soft text-cobalt",
   },
   coral: {
     label: "text-coral",
-    borderTop: "border-t-coral",
     dot: "bg-coral",
+    badge: "border-coral/30 bg-coral-soft text-coral",
   },
   sage: {
     label: "text-sage",
-    borderTop: "border-t-sage",
     dot: "bg-sage",
+    badge: "border-sage/30 bg-sage-soft text-sage",
   },
 };
 
@@ -52,22 +44,20 @@ export default function ExpertiseSection() {
             </h2>
           </div>
           <p className="text-sm leading-6 text-ink-muted lg:col-span-5">
-            Instead of isolated scripts, I combine visual workflow engines with
-            relational databases, bounded AI steps, and reliable external API
-            contracts.
+            Each workflow system pairs visual orchestration in n8n with
+            relational state models, bounded AI judgment, and verified external
+            API contracts.
           </p>
         </div>
 
-        {/* Swiss 2x2 Architectural Matrix */}
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           {expertiseGroups.map((group) => {
-            const Icon = groupIcons[group.number as keyof typeof groupIcons];
             const accent = accentColors[group.accent];
 
             return (
               <div
                 key={group.number}
-                className={`rounded-xl border border-rule-strong border-t-4 ${accent.borderTop} bg-paper p-6 sm:p-8`}
+                className="rounded-xs border border-rule-strong bg-paper p-6 sm:p-8"
               >
                 <div className="flex items-start justify-between gap-4 border-b border-rule pb-5">
                   <div>
@@ -83,8 +73,10 @@ export default function ExpertiseSection() {
                       {group.tagline}
                     </p>
                   </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-rule bg-ivory text-ink">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xs border font-mono text-xs font-semibold ${accent.badge}`}
+                  >
+                    {group.number}
                   </span>
                 </div>
 
@@ -96,7 +88,7 @@ export default function ExpertiseSection() {
                     >
                       <dt className="flex items-center gap-2 text-xs font-semibold text-ink">
                         <span
-                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
+                          className={`h-1.5 w-1.5 shrink-0 ${accent.dot}`}
                           aria-hidden="true"
                         />
                         {item.name}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { identity } from "@/data/portfolio";
 
 export default function Footer() {
@@ -14,7 +15,7 @@ export default function Footer() {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.12em]">
+        <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.12em]">
           <a href="#home" className="transition-colors hover:text-cobalt">
             Top
           </a>
@@ -30,6 +31,15 @@ export default function Footer() {
           <a href="#contact" className="transition-colors hover:text-cobalt">
             Contact
           </a>
+          <span className="text-rule-strong" aria-hidden="true">
+            |
+          </span>
+          <Link href="/privacy" className="transition-colors hover:text-cobalt">
+            Privacy
+          </Link>
+          <Link href="/terms" className="transition-colors hover:text-cobalt">
+            Terms
+          </Link>
         </div>
       </div>
     </footer>

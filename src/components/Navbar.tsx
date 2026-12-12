@@ -34,19 +34,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
-        scrolled
-          ? "border-b border-rule bg-ivory/95 backdrop-blur-sm"
-          : "border-b border-transparent bg-ivory/90"
+      className={`sticky top-0 z-50 w-full bg-ivory transition-colors duration-200 ${
+        scrolled ? "border-b border-rule-strong" : "border-b border-rule"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <a
           href="#home"
           className="group flex items-center gap-3 focus-visible:outline-2"
-          aria-label="Aditya Kurella — Back to top"
+          aria-label="Aditya Kurella home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-ink bg-paper font-mono text-xs font-semibold tracking-tight text-ink transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-paper">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xs border border-ink bg-paper font-mono text-xs font-semibold tracking-tight text-ink transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-ivory">
             {identity.initials}
           </span>
           <span className="flex flex-col leading-none">
@@ -74,7 +72,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href={`mailto:${identity.email}`}
-            className="inline-flex items-center gap-1.5 rounded-md border border-ink bg-ink px-4 py-2 text-xs font-semibold tracking-wide text-paper transition-colors hover:border-cobalt hover:bg-cobalt"
+            className="inline-flex items-center gap-1.5 rounded-xs border border-ink bg-ink px-4 py-2 text-xs font-semibold tracking-wide text-ivory transition-colors hover:border-cobalt hover:bg-cobalt"
           >
             Email Me
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -87,7 +85,7 @@ export default function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-rule-strong bg-paper text-ink transition-colors hover:border-cobalt hover:text-cobalt md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xs border border-rule-strong bg-paper text-ink transition-colors hover:border-cobalt hover:text-cobalt md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -114,7 +112,7 @@ export default function Navbar() {
             <a
               href={`mailto:${identity.email}`}
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-cobalt px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-paper"
+              className="inline-flex items-center justify-center gap-2 rounded-xs bg-cobalt px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ivory"
             >
               Email Aditya
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
