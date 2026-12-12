@@ -12,7 +12,7 @@ export default function AboutSection() {
           <div className="rounded-xs border border-rule-strong bg-ivory p-3">
             <div className="relative aspect-[4/4.3] overflow-hidden border border-rule bg-linen">
               <Image
-                src="/images/aditya-portrait.png"
+                src="/images/aditya-portrait.jpg"
                 alt="Aditya Kurella, AI Automation Developer"
                 fill
                 sizes="(max-width: 1024px) 100vw, 420px"
